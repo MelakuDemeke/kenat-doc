@@ -1,87 +1,106 @@
-"use client";
-
-import {
-    FiCalendar,
-    FiClock,
-    FiGrid,
-    FiMoon,
-    FiGift,
-} from "react-icons/fi";
+import Link from "next/link";
+import { FiCalendar, FiClock, FiGrid, FiMoon, FiGift } from "react-icons/fi";
 import { ToolCard } from "@/components/ToolCard";
 import { SiteFooter } from "@/components/SiteFooter";
+import { JsonLd } from "@/components/Dates/DatePageShell";
+import { SITE_URL } from "@/lib/seo";
 
 const tools = [
     {
         icon: <FiCalendar size={20} />,
-        title: "Date Converter",
+        title: "Ethiopian Date Converter",
         link: "/tools/date-converter",
-        desc: "Convert dates between Ethiopian and Gregorian calendars instantly.",
+        desc: "Convert any Ethiopian date to Gregorian, or Gregorian to Ethiopian, including Pagume and leap years.",
         tag: "converter",
     },
     {
         icon: <FiClock size={20} />,
-        title: "Time Converter",
+        title: "Ethiopian Time Converter",
         link: "/tools/time-converter",
-        desc: "Convert modern 24-hour time to traditional Ethiopian time.",
+        desc: "Turn 24-hour time into Ethiopian time, which counts hours from 6:00 AM and 6:00 PM, and back.",
         tag: "converter",
     },
     {
         icon: <FiGrid size={20} />,
-        title: "Month Grid",
+        title: "Ethiopian Month Calendar",
         link: "/tools/month-grid",
-        desc: "Generate a full calendar grid for any Ethiopian month.",
+        desc: "See any Ethiopian month as a calendar grid with Gregorian dates and holidays on every day.",
         tag: "calendar",
     },
     {
         icon: <FiMoon size={20} />,
-        title: "Bahire Hasab",
+        title: "Bahire Hasab Calculator",
         link: "/tools/bahire-hasab",
-        desc: "Calculate movable feasts and fasts for any Ethiopian year.",
-        tag: "bahire-hasab",
+        desc: "Find the Fast of Nineveh, Lent, Fasika and every movable feast for any Ethiopian year.",
+        tag: "bahire hasab",
     },
     {
         icon: <FiGift size={20} />,
-        title: "Holiday Browser",
+        title: "Ethiopian Holiday Browser",
         link: "/tools/holiday-browser",
-        desc: "Browse fixed and movable Ethiopian holidays.",
+        desc: "List public, Orthodox and Muslim Ethiopian holidays for a year, filtered by type.",
         tag: "holidays",
     },
 ];
 
+const pages = [
+    { label: "Today's Ethiopian date", href: "/today", desc: "Today in the Ethiopian and Gregorian calendars, with Ethiopian time." },
+    { label: "Ethiopian holidays this year", href: "/holidays", desc: "Every Ethiopian holiday this year with Gregorian dates." },
+    { label: "Ethiopian calendar", href: "/calendar", desc: "All 13 months of the current Ethiopian year." },
+    { label: "Kenat documentation", href: "/doc", desc: "Use the same calculations in JavaScript, Python, Dart and PHP." },
+];
+
+const itemListLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Free Ethiopian calendar tools",
+    itemListElement: tools.map((t, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: t.title,
+        url: `${SITE_URL}${t.link}`,
+    })),
+};
+
 export default function ToolsPage() {
     return (
-        <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 selection:bg-sky-500/30 relative overflow-x-hidden bg-grid-dots">
-            <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-sky-500/10 dark:bg-sky-500/5 rounded-full filter blur-[100px] pointer-events-none -z-10" />
-            <div className="absolute top-[30%] right-1/4 w-[400px] h-[400px] bg-purple-500/10 dark:bg-purple-500/5 rounded-full filter blur-[100px] pointer-events-none -z-10" />
-
-            <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
-                <section className="pt-12 pb-4 text-center space-y-4">
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-sky-500 font-semibold">
-                        Interactive Tools
-                    </span>
-                    <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
-                        Kenat <span className="text-gradient-sky-purple">Tools</span>
+        <div className="k-page min-h-screen overflow-x-clip">
+            <JsonLd data={itemListLd} />
+            <main className="mx-auto w-full max-w-[72rem] px-5 sm:px-8 lg:px-12 pt-16 pb-24 lg:pt-24">
+                <header className="max-w-3xl">
+                    <h1 className="text-[2.6rem] sm:text-6xl font-semibold tracking-[-0.045em] leading-[1.02]">
+                        Free Ethiopian calendar tools
                     </h1>
-                    <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
-                        Ready-to-use tools built with the Kenat ecosystem. Click any tool to start using it immediately.
+                    <p className="mt-5 text-lg sm:text-xl k-muted leading-relaxed max-w-2xl">
+                        Convert Ethiopian and Gregorian dates, read Ethiopian time, look up Ethiopian holidays and compute
+                        Bahire Hasab in your browser. Every tool runs on the open-source Kenat library, so the results match
+                        what developers get from the same calls in code.
                     </p>
-                </section>
+                </header>
 
-                <div className="w-full border-t border-dashed border-zinc-200 dark:border-zinc-800" />
+                <nav aria-label="Tools" className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {tools.map((tool) => (
+                        <ToolCard
+                            key={tool.title}
+                            icon={tool.icon}
+                            title={tool.title}
+                            link={tool.link}
+                            desc={tool.desc}
+                            tag={tool.tag}
+                        />
+                    ))}
+                </nav>
 
-                <section>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {tools.map((tool) => (
-                            <ToolCard
-                                key={tool.title}
-                                icon={tool.icon}
-                                title={tool.title}
-                                link={tool.link}
-                                desc={tool.desc}
-                                tag={tool.tag}
-                            />
+                <section aria-labelledby="more-pages" className="mt-20 max-w-3xl">
+                    <h2 id="more-pages" className="text-2xl font-semibold tracking-[-0.02em]">More Ethiopian calendar pages</h2>
+                    <ul className="mt-6 divide-y divide-[var(--border)] border-y k-border">
+                        {pages.map((p) => (
+                            <li key={p.href} className="py-4">
+                                <Link href={p.href} className="k-link font-medium">{p.label}</Link>
+                                <p className="mt-1 k-muted">{p.desc}</p>
+                            </li>
                         ))}
-                    </div>
+                    </ul>
                 </section>
             </main>
             <SiteFooter />

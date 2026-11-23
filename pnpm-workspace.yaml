@@ -1,0 +1,7 @@
+# Dependencies allowed to run install scripts (npm ran these automatically).
+allowBuilds:
+  '@firebase/util': true
+  '@tailwindcss/oxide': true
+  protobufjs: true
+  sharp: true
+  unrs-resolver: true

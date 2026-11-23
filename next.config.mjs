@@ -27,5 +27,19 @@ export default migrateNextraTurboToRootTurbopack(
      * let Node resolve it at runtime.
      */
     serverExternalPackages: ["firebase-admin"],
+    // Self-contained server bundle (.next/standalone) for the VPS: node server.js.
+    output: "standalone",
+    async redirects() {
+      return [
+        // www.kenat.et and kenat.et both served 200, so Google indexed the site twice.
+        // Send every www URL to the apex domain that metadataBase and canonicals use.
+        {
+          source: "/:path*",
+          has: [{ type: "host", value: "www.kenat.et" }],
+          destination: "https://kenat.et/:path*",
+          permanent: true,
+        },
+      ];
+    },
   })
 );
