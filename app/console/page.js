@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FiExternalLink, FiShield } from "react-icons/fi";
+import { FiArrowRight, FiShield } from "react-icons/fi";
 import { toEC, toGeez, monthNames } from "kenat";
 import { currentUser } from "@/lib/firebase/session.js";
 import { Plans } from "@/lib/api/auth.js";
@@ -49,32 +49,33 @@ export default async function ConsolePage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-12">
-      <div className="mb-10">
-        <h1 className="text-3xl font-bold text-zinc-900 dark:text-white mb-2">API Console</h1>
-        <p className="text-zinc-600 dark:text-zinc-400">
-          Ethiopian calendar conversion, holidays and Bahire Hasab over HTTP.{" "}
-          <Link href="/doc/api" className="text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1">
-            Read the API docs <FiExternalLink size={12} />
-          </Link>
-        </p>
-      </div>
-
-      {user ? (
-        <>
-          {user.isAdmin && (
-            <Link
-              href="/console/admin"
-              className="inline-flex items-center gap-2 mb-6 px-3 py-2 text-sm rounded-lg border border-purple-300 dark:border-purple-800 text-purple-700 dark:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors"
-            >
-              <FiShield size={14} /> Admin dashboard
+    <div className="k-page min-h-screen">
+      <div className="mx-auto w-full max-w-[72rem] px-5 sm:px-8 lg:px-12 pt-12 pb-20 lg:pt-16 lg:pb-28">
+        <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-b k-border pb-8 mb-10">
+          <div className="max-w-2xl">
+            <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.045em] leading-[1.05]">API console</h1>
+            <p className="mt-3 text-lg k-muted leading-relaxed">
+              Ethiopian calendar conversion, holidays and Bahire Hasab over HTTP.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            {user?.isAdmin && (
+              <Link href="/console/admin" className="k-btn k-btn-ghost k-btn-sm">
+                <FiShield aria-hidden="true" /> Admin
+              </Link>
+            )}
+            <Link href="/doc/api" className="k-link inline-flex items-center gap-1.5 font-medium">
+              API docs <FiArrowRight aria-hidden="true" />
             </Link>
-          )}
+          </div>
+        </header>
+
+        {user ? (
           <KeyManager user={user} plan={plan} planExpiresAt={planExpiresAt} />
-        </>
-      ) : (
-        <SignIn today={todayInEthiopia()} />
-      )}
+        ) : (
+          <SignIn today={todayInEthiopia()} />
+        )}
+      </div>
     </div>
   );
 }

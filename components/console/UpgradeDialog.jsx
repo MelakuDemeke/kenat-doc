@@ -48,7 +48,7 @@ export function UpgradeDialog({ planId, onClose, onSubmitted }) {
   }
 
   const field =
-    "w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40";
+    "k-input";
 
   return (
     <div
@@ -58,13 +58,13 @@ export function UpgradeDialog({ planId, onClose, onSubmitted }) {
       aria-labelledby="upgrade-title"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-2xl">
+      <div className="w-full max-w-md max-h-[90vh] overflow-y-auto k-card shadow-2xl">
         <div className="flex items-start justify-between gap-4 px-6 pt-6 pb-4">
           <div>
-            <h2 id="upgrade-title" className="text-lg font-semibold text-zinc-900 dark:text-white">
+            <h2 id="upgrade-title" className="text-lg font-semibold text-[var(--fg)]">
               Upgrade to {plan.label}
             </h2>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">
+            <p className="text-sm k-muted mt-0.5">
               <span className="font-mono tabular-nums">{plan.priceETB.toLocaleString()} {CURRENCY}</span> a month
               · {plan.quota.toLocaleString()} requests
             </p>
@@ -72,7 +72,7 @@ export function UpgradeDialog({ planId, onClose, onSubmitted }) {
           <button
             onClick={onClose}
             aria-label="Close"
-            className="p-1.5 rounded-lg text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
+            className="p-1.5 rounded-lg k-subtle hover:bg-[var(--surface)] transition-colors cursor-pointer shrink-0"
           >
             <FiX size={18} />
           </button>
@@ -80,22 +80,22 @@ export function UpgradeDialog({ planId, onClose, onSubmitted }) {
 
         <ol className="px-6 space-y-4">
           <li className="flex gap-3">
-            <span className="w-6 h-6 rounded-full bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 text-xs font-semibold grid place-items-center shrink-0">
+            <span className="w-6 h-6 rounded-full bg-[var(--accent-soft)] k-accent text-xs font-semibold grid place-items-center shrink-0">
               1
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium text-zinc-900 dark:text-white mb-2">
+              <p className="text-sm font-medium text-[var(--fg)] mb-2">
                 Send {plan.priceETB.toLocaleString()} {CURRENCY} on Telebirr
               </p>
-              <div className="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900">
-                <FiSmartphone size={16} className="text-zinc-400 shrink-0" />
-                <code className="flex-1 font-mono text-sm text-zinc-900 dark:text-zinc-100">
+              <div className="flex items-center gap-2 px-3 py-2.5 rounded-lg border k-border bg-[var(--surface)]">
+                <FiSmartphone size={16} className="k-subtle shrink-0" />
+                <code className="flex-1 font-mono text-sm text-[var(--fg)]">
                   {TELEBIRR_NUMBER}
                 </code>
                 <button
                   onClick={copyNumber}
                   aria-label="Copy Telebirr number"
-                  className="p-1.5 rounded-md text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-md k-subtle hover:bg-[var(--border)] transition-colors cursor-pointer"
                 >
                   {copied ? <FiCheck size={14} className="text-emerald-500" /> : <FiCopy size={14} />}
                 </button>
@@ -104,14 +104,14 @@ export function UpgradeDialog({ planId, onClose, onSubmitted }) {
           </li>
 
           <li className="flex gap-3">
-            <span className="w-6 h-6 rounded-full bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 text-xs font-semibold grid place-items-center shrink-0">
+            <span className="w-6 h-6 rounded-full bg-[var(--accent-soft)] k-accent text-xs font-semibold grid place-items-center shrink-0">
               2
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium text-zinc-900 dark:text-white">
+              <p className="text-sm font-medium text-[var(--fg)]">
                 Submit the transaction ID below
               </p>
-              <p className="text-xs text-zinc-500 mt-0.5">
+              <p className="text-xs k-subtle mt-0.5">
                 It is in the SMS Telebirr sends after the transfer.
               </p>
             </div>
@@ -120,7 +120,7 @@ export function UpgradeDialog({ planId, onClose, onSubmitted }) {
 
         <form onSubmit={submit} className="px-6 pt-4 pb-6 space-y-3">
           <label className="block">
-            <span className="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1">
+            <span className="block text-xs font-medium k-muted mb-1">
               Transaction ID <span className="text-rose-500">*</span>
             </span>
             <input
@@ -135,7 +135,7 @@ export function UpgradeDialog({ planId, onClose, onSubmitted }) {
           </label>
 
           <label className="block">
-            <span className="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1">
+            <span className="block text-xs font-medium k-muted mb-1">
               Phone you paid from
             </span>
             <input
@@ -148,8 +148,8 @@ export function UpgradeDialog({ planId, onClose, onSubmitted }) {
           </label>
 
           <label className="block">
-            <span className="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1">
-              Note <span className="text-zinc-400">(optional)</span>
+            <span className="block text-xs font-medium k-muted mb-1">
+              Note <span className="k-subtle">(optional)</span>
             </span>
             <input
               value={note}
@@ -170,12 +170,12 @@ export function UpgradeDialog({ planId, onClose, onSubmitted }) {
           <button
             type="submit"
             disabled={submitting || txnId.trim().length < 6}
-            className="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            className="k-btn w-full justify-center"
           >
             {submitting ? "Submitting…" : "Submit for review"}
           </button>
 
-          <p className="text-xs text-zinc-500 text-center">
+          <p className="text-xs k-subtle text-center">
             Payments are confirmed by hand, usually within a day. Your plan changes once the
             transfer is verified — not immediately.
           </p>

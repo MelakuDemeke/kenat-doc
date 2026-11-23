@@ -204,6 +204,47 @@ article a:not([class*="x:"]) {
 .k-btn-ghost:hover {
   background: var(--surface);
 }
+/* Compact size for buttons inside cards, rows and dialogs. */
+.k-btn-sm {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.875rem;
+  border-radius: 8px;
+}
+.k-btn:disabled,
+.k-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Form controls in the console and admin screens. */
+.k-input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.k-input::placeholder {
+  color: var(--subtle);
+}
+.k-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 18%, transparent);
+}
+
+/* Small uppercase label above a group, e.g. "Most popular" or a field name. */
+.k-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
 
 /* Today card: the date settles in once on load */
 @keyframes k-rise {

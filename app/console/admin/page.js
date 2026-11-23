@@ -22,29 +22,28 @@ export default async function AdminPage() {
   if (!user?.isAdmin) notFound();
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-12">
-      <Link
-        href="/console"
-        className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-sky-600 dark:hover:text-sky-400 transition-colors mb-6"
-      >
-        <FiArrowLeft size={14} /> Back to console
-      </Link>
+    <div className="k-page min-h-screen">
+      <div className="mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-12 pt-12 pb-20 lg:pt-16 lg:pb-28">
+        <Link href="/console" className="k-link inline-flex items-center gap-1.5 text-sm font-medium">
+          <FiArrowLeft aria-hidden="true" /> Back to console
+        </Link>
 
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-zinc-900 dark:text-white mb-2">Admin</h1>
-        <p className="text-zinc-600 dark:text-zinc-400">
-          Users, usage and manual billing. Signed in as {user.email}.
-        </p>
-      </div>
+        <header className="mt-6 border-b k-border pb-8 mb-10">
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.045em] leading-[1.05]">Admin</h1>
+          <p className="mt-3 text-lg k-muted leading-relaxed">
+            Users, usage and manual billing. Signed in as <span className="text-[var(--fg)]">{user.email}</span>.
+          </p>
+        </header>
 
-      {/* Payments first: it is the only part of this page with work waiting on it. */}
-      <div className="space-y-10">
-        <UpgradeQueue />
-        <PricingEditor />
-        <section>
-          <h2 className="text-base font-semibold text-zinc-900 dark:text-white mb-3">Accounts</h2>
-          <AdminPanel />
-        </section>
+        {/* Payments first: it is the only part of this page with work waiting on it. */}
+        <div className="space-y-14">
+          <UpgradeQueue />
+          <PricingEditor />
+          <section>
+            <h2 className="text-xl font-semibold tracking-[-0.02em] mb-4">Accounts</h2>
+            <AdminPanel />
+          </section>
+        </div>
       </div>
     </div>
   );

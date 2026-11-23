@@ -48,14 +48,14 @@ export function PricingEditor() {
   }
 
   const field =
-    "w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40";
+    "k-input";
 
   return (
     <section>
       <div className="flex items-end justify-between gap-4 mb-3 flex-wrap">
         <div>
-          <h2 className="text-base font-semibold text-zinc-900 dark:text-white">Pricing</h2>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          <h2 className="text-xl font-semibold tracking-[-0.02em]">Pricing</h2>
+          <p className="text-sm k-muted">
             {meta?.updatedAt
               ? `Last changed ${new Date(meta.updatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} by ${meta.updatedBy}.`
               : "Using the built-in defaults."}
@@ -63,18 +63,18 @@ export function PricingEditor() {
         </div>
         <button
           onClick={() => setOpen((v) => !v)}
-          className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-lg border border-zinc-200 dark:border-zinc-800 hover:border-sky-500/60 transition-colors cursor-pointer"
+          className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-lg border k-border hover:border-sky-500/60 transition-colors cursor-pointer"
         >
           <FiEdit2 size={13} /> {open ? "Close" : "Edit"}
         </button>
       </div>
 
       {open && (
-        <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/40 dark:bg-zinc-900/40 backdrop-blur-xl shadow-lg p-5">
+        <div className="k-card p-5">
           <div className="grid gap-4 sm:grid-cols-3">
             {PAID_PLANS.map((id) => (
               <label key={id} className="block">
-                <span className="block text-xs font-medium capitalize text-zinc-600 dark:text-zinc-400 mb-1">
+                <span className="block text-xs font-medium capitalize k-muted mb-1">
                   {id} — {CURRENCY}/month
                 </span>
                 <input
@@ -89,7 +89,7 @@ export function PricingEditor() {
             ))}
 
             <label className="block">
-              <span className="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1">
+              <span className="block text-xs font-medium k-muted mb-1">
                 Telebirr number
               </span>
               <input
@@ -104,17 +104,17 @@ export function PricingEditor() {
             <button
               onClick={save}
               disabled={saving}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium transition-colors disabled:opacity-40 cursor-pointer"
+              className="k-btn k-btn-sm"
             >
               <FiSave size={14} /> {saving ? "Saving…" : "Save pricing"}
             </button>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs k-subtle">
               Shows on the homepage, the console and the payment dialog. Pending requests keep the
               amount they were quoted.
             </p>
           </div>
 
-          {message && <p className="mt-3 text-sm text-sky-700 dark:text-sky-300">{message}</p>}
+          {message && <p className="mt-3 text-sm k-accent">{message}</p>}
         </div>
       )}
     </section>
