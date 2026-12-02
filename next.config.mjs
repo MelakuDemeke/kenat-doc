@@ -33,6 +33,12 @@ export default migrateNextraTurboToRootTurbopack(
           destination: "https://kenat.et/:path*",
           permanent: true,
         },
+        // These doc folders have no index page, but Nextra's sidebar exposes the folder
+        // URL on every page, so Search Console reported them as 404s. Send each folder
+        // to its first page (the order in its _meta.js).
+        { source: "/doc/Kenat-UI", destination: "/doc/Kenat-UI/Installation", permanent: true },
+        { source: "/doc/examples", destination: "/doc/examples/monthGrid", permanent: true },
+        { source: "/doc/kenat-cli", destination: "/doc/kenat-cli/introduction", permanent: true },
       ];
     },
   })
