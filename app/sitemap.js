@@ -32,7 +32,8 @@ export default function sitemap() {
     entry("/", "weekly", 1),
     entry("/today", "daily", 0.95),
     entry("/holidays", "daily", 0.95),
-    entry("/calendar", "monthly", 0.9),
+    // No /calendar: it canonicals to /calendar/<current year>, which is listed below,
+    // and a sitemap should only list canonical URLs.
     entry("/tools", "monthly", 0.8),
     ...["date-converter", "time-converter", "month-grid", "bahire-hasab", "holiday-browser"].map((t) => entry(`/tools/${t}`, "monthly", 0.8)),
     entry("/app", "monthly", 0.7),

@@ -6,11 +6,26 @@ import { LiveDays } from "@/components/Dates/LiveDates";
 import {
   parseIsoDate, toEC, formatGregorian, formatEthiopian, formatEthiopianAmharic, formatEthiopianGeez, holidaysOnDate,
   addDaysGregorian, isoDate, weekdayIndex, WEEKDAYS_EN, WEEKDAYS_AM, MONTHS_EN, daysInEthiopianMonth, SITE_URL,
+  nowInEthiopia,
 } from "@/lib/ethiopianDates";
 
-// Pages are rendered on first visit and then cached; a date never changes.
+// Pages are rendered on first visit and then cached. The date itself never changes,
+// but whether it is indexable does (see INDEX_WINDOW), so re-render weekly.
 export function generateStaticParams() {
   return [];
+}
+export const revalidate = 604800;
+
+/**
+ * Any day from 1900 to 2100 has a page, and the year calendars link every day of
+ * 21 years, so Google found thousands of near-identical date pages and reported
+ * most as "crawled / discovered - currently not indexed". Keep the pages for
+ * people, but only ask Google to index the days around now; the rest are
+ * noindex,follow so their links still count.
+ */
+const INDEX_WINDOW = 1; // Ethiopian years either side of the current one
+function isIndexable(e) {
+  return Math.abs(e.year - nowInEthiopia().ethiopian.year) <= INDEX_WINDOW;
 }
 
 function load(param) {
@@ -34,6 +49,7 @@ export async function generateMetadata({ params }) {
       "Ethiopian date converter", "Gregorian to Ethiopian",
     ],
     alternates: { canonical: `/date/${isoDate(g)}` },
+    ...(!isIndexable(e) && { robots: { index: false, follow: true } }),
     openGraph: { title, description, siteName: "Kenat", images: [DEFAULT_OG_IMAGE], url: `${SITE_URL}/date/${isoDate(g)}` },
   };
 }
