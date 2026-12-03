@@ -9,12 +9,12 @@ import {
   nowInEthiopia,
 } from "@/lib/ethiopianDates";
 
-// Pages are rendered on first visit and then cached. The date itself never changes,
-// but whether it is indexable does (see INDEX_WINDOW), so re-render weekly.
-export function generateStaticParams() {
-  return [];
-}
-export const revalidate = 604800;
+// Rendered on every request, never written to disk. Every day from 1900 to 2100
+// has a page and each links the next, so crawlers walk all ~73,000 of them; kept
+// as cached pages (~100 KB each) they grew .next/server/app/date by about 0.3 GB
+// an hour, filled the VPS disk on 2026-12-03 and took every site on it down. A
+// page is a few date calculations, so rendering it again costs less than keeping it.
+export const dynamic = "force-dynamic";
 
 /**
  * Any day from 1900 to 2100 has a page, and the year calendars link every day of
