@@ -1,0 +1,7 @@
+# Dependencies allowed to run install scripts (npm ran these automatically).
+allowBuilds:
+  '@tailwindcss/oxide': true
+  sharp: true
+  unrs-resolver: true
+minimumReleaseAgeExclude:
+  - kenat@4.1.0

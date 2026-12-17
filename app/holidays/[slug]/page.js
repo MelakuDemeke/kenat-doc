@@ -126,6 +126,7 @@ function SingleHoliday({ meta }) {
   const t = dayNumber(g);
   const isFixed = sample && !sample.movable;
   const isPublic = sample?.tags.includes("public");
+  const isMemorial = sample?.tags.includes("memorial");
   const related = MAJOR_SLUGS.filter((s) => s !== meta.slug).map((s) => HOLIDAY_BY_SLUG[s]);
 
   const faqs = [
@@ -151,7 +152,11 @@ function SingleHoliday({ meta }) {
     },
     sample && {
       q: `Is ${meta.short} a public holiday in Ethiopia?`,
-      a: isPublic ? `Yes, ${meta.short} is a public holiday in Ethiopia.` : `No, ${meta.short} is a religious observance rather than a public holiday.`,
+      a: isPublic
+        ? `Yes, ${meta.short} is a public holiday in Ethiopia.`
+        : isMemorial
+          ? `No. Under Proclamation No. 1334/2024, ${meta.short} is a memorial day: it is commemorated nationally, but offices and businesses stay open.`
+          : `No, ${meta.short} is a religious observance rather than a public holiday.`,
     },
   ].filter(Boolean);
 
@@ -207,7 +212,7 @@ function SingleHoliday({ meta }) {
                 <span className="block k-subtle font-normal text-sm">{formatGregorian(next.gregorian, { weekday: true })}</span>
               </Fact>
             )}
-            {sample && <Fact label="Type">{isFixed ? "Fixed date" : "Movable date"}{isPublic ? " · public holiday" : ""}</Fact>}
+            {sample && <Fact label="Type">{isFixed ? "Fixed date" : "Movable date"}{isPublic ? " · public holiday" : isMemorial ? " · memorial day" : ""}</Fact>}
             {sample && <Fact label="Tags">{sample.tags.join(", ")}</Fact>}
             <Fact label="Also called">{meta.search.slice(0, 3).join(", ")}</Fact>
           </dl>
