@@ -125,7 +125,8 @@ import { FaFlask } from 'react-icons/fa'
     - `toEC`, `toGC`, `toGeez`, `toArabic`
     - `getHolidaysForYear`, `getHolidaysInMonth`, `getHoliday`
     - `HolidayTags`, `monthNames`
-    - `getBahireHasab`, `getFastingPeriod`
+    - `getBahireHasab`, `getFastingPeriod`, `getFastingInfo`, `getFastingDays`, `FastingKeys`
+    - Hijri: `toHijri`, `fromHijri`, `formatHijri`, `getIslamicObservances`
     - Formatting: `formatStandard`, `formatWithWeekday`, `formatWithTime`, `formatInGeezAmharic`, `formatShort`, `toISODateString`
 
     ## <FiAlertTriangle className="inline-block mr-2" /> Error Handling
@@ -153,7 +154,7 @@ import { FaFlask } from 'react-icons/fa'
 
         ```yaml
         dependencies:
-          kenat: ^1.0.0
+          kenat: ^2.1.0
         ```
 
         Then run:
@@ -224,7 +225,8 @@ import { FaFlask } from 'react-icons/fa'
     - `toEC`, `toGC`, `toGeez`, `toArabic`
     - `getHolidaysForYear`, `getHolidaysInMonth`, `getHoliday`, `HolidayTags`
     - `getBahireHasab`, `getMovableHoliday`
-    - `getFastingPeriod`, `getFastingInfo`, `FastingKeys`
+    - `getFastingPeriod`, `getFastingInfo`, `getFastingDays`, `isTsomeDihnetFastDay`, `FastingKeys`
+    - Hijri: `toHijri`, `fromHijri`, `gregorianToHijriDate`, `hijriToGregorianDate`, `formatHijri`, `getIslamicObservances`
     - `OrthodoxSaints`
     - Formatting: `formatStandard`, `formatWithWeekday`, `formatWithTime`, `formatInGeezAmharic`, `formatShort`, `toISODateString`
     - `addDays`, `addMonths`, `addYears`, `diffInDays`, `diffInMonths`, `diffInYears`
@@ -326,7 +328,8 @@ import { FaFlask } from 'react-icons/fa'
     - `GeezConverter::toGeez()`, `GeezConverter::toArabic()`
     - `Holidays::getHolidaysForYear()`, `Holidays::getHolidaysInMonth()`, `Holidays::getHoliday()`, `HolidayTags`
     - `BahireHasab::calculate()`
-    - `Fasting::getFastingPeriod()`, `FastingKeys`
+    - `Fasting::getFastingPeriod()`, `Fasting::getFastingInfo()`, `Fasting::getFastingDays()`, `FastingKeys`
+    - `Hijri::toHijri()`, `Hijri::fromHijri()`, `Hijri::formatHijri()`, `Observances::getIslamicObservances()`
     - `MonthGrid::create()`
     - `Formatting::formatStandard()`, `formatWithWeekday()`, `formatWithTime()`, `formatInGeezAmharic()`, `formatShort()`, `toISODateString()`
     - `DayArithmetic::addDays()`, `addMonths()`, `addYears()`, `diffInDays()`, `diffInMonths()`, `diffInYears()`

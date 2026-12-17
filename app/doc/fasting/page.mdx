@@ -1,0 +1,192 @@
+---
+title: "Ethiopian Orthodox and Ramadan Fasting Periods"
+description: "Kenat's fasting API: Tsome Nebiyat, Gahad, Nineveh, Great Lent and its three parts, Tsome Hawaryat, Filseta, Tsome Tsige, the weekly Wednesday/Friday fast and Ramadan."
+alternates:
+  canonical: "/doc/fasting"
+openGraph:
+  title: "Ethiopian Orthodox and Ramadan Fasting Periods"
+  description: "Kenat's fasting API: Tsome Nebiyat, Gahad, Nineveh, Great Lent and its three parts, Tsome Hawaryat, Filseta, Tsome Tsige, the weekly Wednesday/Friday fast and Ramadan."
+  url: "https://kenat.et/doc/fasting"
+  siteName: Kenat
+  type: article
+  images:
+    - url: /ogimage.jpg
+      width: 1200
+      height: 630
+twitter:
+  card: summary_large_image
+  title: "Ethiopian Orthodox and Ramadan Fasting Periods"
+  description: "Kenat's fasting API: Tsome Nebiyat, Gahad, Nineveh, Great Lent and its three parts, Tsome Hawaryat, Filseta, Tsome Tsige, the weekly Wednesday/Friday fast and Ramadan."
+  images:
+    - /ogimage.jpg
+---
+
+import { Tabs as CodeTabs } from 'nextra/components'
+import { SiJavascript, SiDart, SiPython, SiPhp } from 'react-icons/si'
+
+# Fasting Periods (ጾም)
+
+Kenat knows the fasts of the Ethiopian Orthodox Tewahedo Church and the month
+of Ramadan. Every fast has a key in `FastingKeys`, and three functions work with
+them:
+
+- `getFastingPeriod(key, year)`: the start and end date of the fast in an Ethiopian year.
+- `getFastingInfo(key, year, options)`: the period plus a localized name, description and tags.
+- `getFastingDays(key, year, month)`: the days of one Ethiopian month that belong to the fast.
+
+All dates are Ethiopian `{ year, month, day }` objects.
+
+## The fasts in 2018 E.C.
+
+| Key | Ethiopian dates | Gregorian dates | Days |
+| --- | --- | --- | --- |
+| `TSOME_TSIGE` (optional) | Meskerem 26 – Hidar 6 | Oct 6 – Nov 15, 2025 | 41 |
+| `TSOME_NEBIYAT` | Hidar 15 – Tahsas 28 | Nov 24, 2025 – Jan 6, 2026 | 44 |
+| `GAHAD_GENNA` | Tahsas 28 | Jan 6, 2026 | 1 |
+| `GAHAD` | Tir 10 | Jan 18, 2026 | 1 |
+| `NINEVEH` | Tir 25 – Tir 27 | Feb 2 – Feb 4, 2026 | 3 |
+| `ABIY_TSOME` | Yekatit 9 – Miazia 3 | Feb 16 – Apr 11, 2026 | 55 |
+| `TSOME_HIRKAL` | Yekatit 9 – Yekatit 16 | Feb 16 – Feb 23, 2026 | 8 |
+| `TSOME_ARBA` | Yekatit 17 – Megabit 26 | Feb 24 – Apr 4, 2026 | 40 |
+| `HIMAMAT` | Megabit 27 – Miazia 3 | Apr 5 – Apr 11, 2026 | 7 |
+| `TSOME_HAWARYAT` | Ginbot 24 – Hamle 4 | Jun 1 – Jul 11, 2026 | 41 |
+| `FILSETA` | Nehase 1 – Nehase 15 | Aug 7 – Aug 21, 2026 | 15 |
+| `RAMADAN` | Yekatit 11 – Megabit 10 | Feb 18 – Mar 19, 2026 | 30 |
+| `TSOME_DIHENET` | Every Wednesday and Friday | – | – |
+
+## Orthodox fasts
+
+- **Tsome Nebiyat** (ጾመ ነቢያት, Fast of the Prophets) runs from Hidar 15 to the
+  eve of Genna. Genna is on Tahsas 29, but in the year after a leap year it
+  falls on Tahsas 28 (it is always 7 January), so the fast then ends on Tahsas 27.
+- **Gahad** (ገሀድ) is the eve of Timket (Tir 10, `GAHAD`) and the eve of Genna
+  (`GAHAD_GENNA`). Both are fast days every year; Genna's eve is also the last
+  day of Tsome Nebiyat.
+- **Nineveh** (ጾመ ነነዌ) is three days, Monday to Wednesday, ten weeks before Fasika.
+- **Abiy Tsome** (ዐቢይ ጾም, Great Lent) is 55 days, from the Monday eight weeks
+  before Fasika to the Saturday before it. Its three parts are also available:
+  **Tsome Hirkal** (ጾመ ሕርቃል, the first 8 days), **Tsome Arba** (ጾመ አርባ, the
+  40 days) and **Himamat** (ሕማማት, Holy Week, from Hosanna to the Saturday before Fasika).
+- **Tsome Hawaryat** (ጾመ ሐዋርያት, Apostles' Fast) starts the day after
+  Pentecost and ends on Hamle 4, so its length changes every year.
+- **Filseta** (ፍልሰታ) runs from Nehase 1 to Nehase 15; the Feast of the
+  Assumption is on Nehase 16.
+- **Tsome Tsige** (ጾመ ጽጌ, Fast of Flowers) from Meskerem 26 to Hidar 6 is
+  optional, kept mostly by monastics and the devout. It carries the `optional` tag.
+- **Tsome Dihnet** (ጾመ ድኅነት) is the weekly fast on Wednesdays and Fridays. It
+  is not kept in the 50 days after Fasika (up to Pentecost), or on Genna, Timket
+  and Meskel when they fall on a Wednesday or Friday.
+
+Movable fasts are calculated with [Bahire Hasab](/doc/bahireHasab), so they
+are correct for any year.
+
+## Ramadan
+
+`RAMADAN` is the Hijri month of Ramadan that falls in the Ethiopian year, from
+the [Umm al-Qura calendar](/doc/hijri). When Ethiopia's observed date for Eid
+al-Fitr is known (2018–2025), Ramadan ends the day before it. The Muslim-mode
+calendar also marks the start and end of Ramadan; see
+[Hijri Calendar & Muslim Mode](/doc/hijri).
+
+## Examples
+
+<CodeTabs
+  items={[
+    <div key="js" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><SiJavascript size={16} /> JavaScript</div>,
+    <div key="dart" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><SiDart size={16} /> Dart</div>,
+    <div key="python" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><SiPython size={16} /> Python</div>,
+    <div key="php" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><SiPhp size={16} /> PHP</div>
+  ]}
+>
+  <CodeTabs.Tab>
+    ```javascript
+    import { getFastingPeriod, getFastingInfo, getFastingDays, FastingKeys } from 'kenat';
+
+    getFastingPeriod(FastingKeys.ABIY_TSOME, 2018);
+    // → { start: { year: 2018, month: 6, day: 9 }, end: { year: 2018, month: 8, day: 3 } }
+
+    getFastingPeriod(FastingKeys.TSOME_HIRKAL, 2018);
+    // → { start: { year: 2018, month: 6, day: 9 }, end: { year: 2018, month: 6, day: 16 } }
+
+    getFastingPeriod(FastingKeys.GAHAD, 2018);
+    // → { start: { year: 2018, month: 5, day: 10 }, end: { year: 2018, month: 5, day: 10 } }
+
+    // Days of Nehase 2018 that are part of Filseta
+    getFastingDays(FastingKeys.FILSETA, 2018, 12); // → [1, 2, ..., 15]
+
+    // Wednesdays and Fridays of Tahsas 2018 that are fast days.
+    // Genna (Tahsas 29) is a Wednesday this year, so it is not included.
+    getFastingDays(FastingKeys.TSOME_DIHENET, 2018, 4); // → [1, 3, 8, 10, 15, 17, 22, 24]
+
+    const tsige = getFastingInfo(FastingKeys.TSOME_TSIGE, 2018, { lang: 'english' });
+    tsige.name; // 'Tsome Tsige (Fast of Flowers)'
+    tsige.tags; // ['religious', 'christian', 'optional']
+    ```
+  </CodeTabs.Tab>
+  <CodeTabs.Tab>
+    ```dart
+    import 'package:kenat/kenat.dart';
+
+    void main() {
+      print(getFastingPeriod(FastingKeys.abiyTsome, 2018));
+      // {start: {year: 2018, month: 6, day: 9}, end: {year: 2018, month: 8, day: 3}}
+
+      print(getFastingPeriod(FastingKeys.tsomeHirkal, 2018));
+      // {start: {year: 2018, month: 6, day: 9}, end: {year: 2018, month: 6, day: 16}}
+
+      print(getFastingPeriod(FastingKeys.gahad, 2018));
+      // {start: {year: 2018, month: 5, day: 10}, end: {year: 2018, month: 5, day: 10}}
+
+      print(getFastingDays(FastingKeys.filseta, 2018, 12)); // [1, 2, ..., 15]
+
+      // Genna (Tahsas 29, 2018) is a Wednesday, so it is not a weekly fast day.
+      print(isTsomeDihnetFastDay({'year': 2018, 'month': 4, 'day': 29})); // false
+
+      final tsige = getFastingInfo(FastingKeys.tsomeTsige, 2018, {'lang': 'english'});
+      print(tsige?['tags']); // [religious, christian, optional]
+    }
+    ```
+  </CodeTabs.Tab>
+  <CodeTabs.Tab>
+    ```python
+    from kenat import get_fasting_period, get_fasting_info, get_fasting_days, is_tsome_dihnet_fast_day, FastingKeys
+
+    get_fasting_period(FastingKeys.ABIY_TSOME, 2018)
+    # → {'start': {'year': 2018, 'month': 6, 'day': 9}, 'end': {'year': 2018, 'month': 8, 'day': 3}}
+
+    get_fasting_period(FastingKeys.HIMAMAT, 2018)
+    # → {'start': {'year': 2018, 'month': 7, 'day': 27}, 'end': {'year': 2018, 'month': 8, 'day': 3}}
+
+    get_fasting_period(FastingKeys.GAHAD_GENNA, 2018)
+    # → {'start': {'year': 2018, 'month': 4, 'day': 28}, 'end': {'year': 2018, 'month': 4, 'day': 28}}
+
+    get_fasting_days(FastingKeys.GAHAD, 2018, 5)  # → [10]
+
+    # Genna (Tahsas 29, 2018) is a Wednesday, so it is not a weekly fast day.
+    is_tsome_dihnet_fast_day({'year': 2018, 'month': 4, 'day': 29})  # → False
+
+    get_fasting_info(FastingKeys.TSOME_TSIGE, 2018, lang='english')['tags']
+    # → ['religious', 'christian', 'optional']
+    ```
+  </CodeTabs.Tab>
+  <CodeTabs.Tab>
+    ```php
+    use Kenat\Fasting;
+    use Kenat\FastingKeys;
+
+    $lent = Fasting::getFastingPeriod(FastingKeys::ABIY_TSOME, 2018);
+    echo "{$lent->start->month}/{$lent->start->day} - {$lent->end->month}/{$lent->end->day}"; // 6/9 - 8/3
+
+    $gahad = Fasting::getFastingPeriod(FastingKeys::GAHAD, 2018);
+    echo "{$gahad->start->month}/{$gahad->start->day}"; // 5/10
+
+    Fasting::getFastingDays(FastingKeys::FILSETA, 2018, 12); // [1, 2, ..., 15]
+
+    $tsige = Fasting::getFastingInfo(FastingKeys::TSOME_TSIGE, 2018, ['lang' => 'english']);
+    print_r($tsige['tags']); // ['religious', 'christian', 'optional']
+    ```
+  </CodeTabs.Tab>
+</CodeTabs>
+
+In Java the same API is `Fasting.getFastingPeriod(FastingKeys.ABIY_TSOME, 2018)`,
+which returns an `Optional<DateRange>`.

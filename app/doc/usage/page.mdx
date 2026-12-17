@@ -99,6 +99,13 @@ This page demonstrates common date operations using Kenat: conversion, formattin
   </CodeTabs.Tab>
 </CodeTabs>
 
+`toEC` and `toGC` work for any date from the start of the Ethiopian era
+(Meskerem 1, year 1 = 27 August 8 A.D.) onward, not only 1900–2100. For
+example, the Battle of Adwa, 1 March 1896, is Yekatit 23, 1888. An invalid
+date (like 30 February) throws `InvalidGregorianDateError`.
+
+To convert to and from the Hijri calendar, see [Hijri Calendar & Muslim Mode](/doc/hijri).
+
 ---
 
 ## <FaBrain className="inline-block mr-2" /> Format in Geez
@@ -288,13 +295,15 @@ This page demonstrates common date operations using Kenat: conversion, formattin
     ```javascript
     import { MonthGrid } from 'kenat';
 
-    const grid = new MonthGrid(2017, 9, { useGeez: true });
+    const grid = MonthGrid.create({ year: 2017, month: 9, useGeez: true });
 
     console.log(grid.headers);
-    // → [ "እሑድ", "ሰኞ", "ማክሰኞ", ... ]
+    // → [ "ሰኞ", "ማክሰኞ", "ረቡዕ", ... ] (weeks start on Monday by default)
 
-    console.log(grid.days[0]);
-    // → { ethiopian: { day: 1 }, gregorian: { day: 9 }, holiday: null }
+    // grid.days is padded at the start, so find the first real day:
+    console.log(grid.days.find(d => d));
+    // → { ethiopian: { year: '፳፻፲፯', month: 'ግንቦት', day: '፩' }, gregorian: { year: 2025, month: 5, day: 9, display: '2025-05-09' },
+    //     weekday: 5, weekdayName: 'ዓርብ', isToday: false, holidays: [] }
     ```
   </CodeTabs.Tab>
   <CodeTabs.Tab>
@@ -323,7 +332,7 @@ This page demonstrates common date operations using Kenat: conversion, formattin
     grid = MonthGrid.create(year=2017, month=9, use_geez=True)
 
     print(grid['headers'])
-    # → [ 'እሑድ', 'ሰኞ', 'ማክሰኞ', ... ]
+    # → [ 'ሰኞ', 'ማክሰኞ', 'ረቡዕ', ... ] (weeks start on Monday by default)
 
     # Accessing a day in the grid
     # The grid is a list of weeks, and weeks are lists of days
@@ -339,7 +348,7 @@ This page demonstrates common date operations using Kenat: conversion, formattin
     $grid = MonthGrid::create(['year' => 2017, 'month' => 9, 'useGeez' => true]);
 
     print_r($grid['headers']);
-    // → [እሑድ, ሰኞ, ማክሰኞ, ...]
+    // → [ሰኞ, ማክሰኞ, ረቡዕ, ...] (weeks start on Monday by default)
 
     // $grid['days'] is a flat, weekStart-padded array — leading entries can
     // be null, so find the first real day rather than assuming index 0:
@@ -349,6 +358,8 @@ This page demonstrates common date operations using Kenat: conversion, formattin
     ```
   </CodeTabs.Tab>
 </CodeTabs>
+
+Pass `mode: 'christian'`, `'muslim'` or `'public'` to filter the holidays shown. In Muslim mode every day also gets its Hijri date and the Islamic observances of the day; see [Hijri Calendar & Muslim Mode](/doc/hijri).
 
 ---
 
@@ -369,19 +380,19 @@ This page demonstrates common date operations using Kenat: conversion, formattin
     // Get a holiday by key and year
     const enkutatash = getHoliday('enkutatash', 2017);
     console.log(enkutatash);
-    // → { key: 'enkutatash', tags: [...], name: 'አዲስ ዓመት', description: 'Ethiopian New Year', ethiopian: { year: 2017, month: 1, day: 1 } }
+    // → { key: 'enkutatash', tags: ['public', 'cultural'], movable: false, name: 'እንቁጣጣሽ', description: '...', ethiopian: { year: 2017, month: 1, day: 1 } }
 
     // Get all public holidays for a year
     const publicHolidays = getHolidaysForYear(2017, { filter: HolidayTags.PUBLIC });
-    console.log(publicHolidays);
+    console.log(publicHolidays.length); // 13 (Moulid falls twice in 2017 E.C.)
 
     // Get holidays for a specific month
     const monthHolidays = getHolidaysInMonth(2017, 1, { filter: HolidayTags.PUBLIC });
-    console.log(monthHolidays);
+    console.log(monthHolidays.map(h => h.key)); // ['enkutatash', 'moulid', 'meskel']
 
     // Use language option
     const meskelEn = getHoliday('meskel', 2017, { lang: 'english' });
-    console.log(meskelEn.name); // 'Meskel'
+    console.log(meskelEn.name); // 'Finding of the True Cross (Meskel)'
     ```
 
     ### <FiAlertTriangle className="inline-block mr-2" /> Error Handling
@@ -399,7 +410,7 @@ This page demonstrates common date operations using Kenat: conversion, formattin
 
       // Get all public holidays for a year
       final publicHolidays = getHolidaysForYear(2017, { 'filter': HolidayTags.public });
-      print(publicHolidays.length); // 15
+      print(publicHolidays.length); // 13 (Moulid falls twice in 2017 E.C.)
 
       // Get holidays for a specific month
       final monthHolidays = getHolidaysInMonth(2017, 1, { 'filter': HolidayTags.public });
@@ -423,7 +434,10 @@ This page demonstrates common date operations using Kenat: conversion, formattin
     # Get holiday by its key and year
     enkutatash = get_holiday('enkutatash', 2017)
     print(enkutatash)
-    # → {'key': 'enkutatash', 'tags': ['national', 'christian'], 'movable': False, 'name': 'አዲስ ዓመት', 'description': 'Ethiopian New Year', 'ethiopian': {'year': 2017, 'month': 1, 'day': 1}}
+    # → {'key': 'enkutatash', 'tags': ['public', 'cultural'], 'movable': False, 'name': 'እንቁጣጣሽ', 'description': '...', 'ethiopian': {'year': 2017, 'month': 1, 'day': 1}}
+
+    from kenat import get_holidays_for_year, HolidayTags
+    len(get_holidays_for_year(2017, filter_by=HolidayTags.PUBLIC))  # → 13
     ```
   </CodeTabs.Tab>
   <CodeTabs.Tab>
@@ -434,11 +448,11 @@ This page demonstrates common date operations using Kenat: conversion, formattin
     // Get a holiday by key and year — returns a typed Holiday value object, or null
     $enkutatash = Holidays::getHoliday('enkutatash', 2017);
     echo "{$enkutatash->name}: {$enkutatash->ethiopian->month}/{$enkutatash->ethiopian->day}";
-    // → አዲስ ዓመት: 1/1
+    // → እንቁጣጣሽ: 1/1
 
     // Get all public holidays for a year
     $publicHolidays = Holidays::getHolidaysForYear(2017, ['filter' => HolidayTags::PUBLIC]);
-    echo count($publicHolidays); // 15
+    echo count($publicHolidays); // 13 (Moulid falls twice in 2017 E.C.)
 
     // Get holidays for a specific month
     $monthHolidays = Holidays::getHolidaysInMonth(2017, 1, ['filter' => HolidayTags::PUBLIC]);
@@ -446,7 +460,7 @@ This page demonstrates common date operations using Kenat: conversion, formattin
 
     // Use the lang option
     $meskelEn = Holidays::getHoliday('meskel', 2017, ['lang' => 'english']);
-    echo $meskelEn->name; // 'Meskel'
+    echo $meskelEn->name; // 'Finding of the True Cross (Meskel)'
     ```
 
     ### <FiAlertTriangle className="inline-block mr-2" /> Error Handling
@@ -465,12 +479,14 @@ Kenat exports many useful functions and constants:
 - `toEC`, `toGC`, `toGeez`, `toArabic`
 - `getHolidaysForYear`, `getHolidaysInMonth`, `getHoliday`
 - `HolidayTags`, `monthNames`
-- `getBahireHasab`, `getFastingPeriod`
+- `getBahireHasab`, `getFastingPeriod`, `getFastingInfo`, `getFastingDays`, `FastingKeys` (see [Fasting Periods](/doc/fasting))
+- Hijri: `toHijri`, `fromHijri`, `gregorianToHijri`, `hijriToGregorian`, `formatHijri`, `hijriMonthName`, `hijriMonthLength`, `HIJRI_MONTH_NAMES`, `getIslamicObservances` (see [Hijri & Muslim Mode](/doc/hijri))
 - Formatting: `formatStandard`, `formatWithWeekday`, `formatWithTime`, `formatInGeezAmharic`, `formatShort`, `toISODateString`
 
 **PHP equivalent:** same functionality, organized as static methods on
 namespaced classes instead of top-level functions — `Kenat`, `MonthGrid`,
 `Time`, `Conversions::toEC/toGC`, `GeezConverter::toGeez/toArabic`,
 `Holidays::getHolidaysForYear/getHolidaysInMonth/getHoliday`, `HolidayTags`,
-`BahireHasab::calculate/getMovableHoliday`, `Fasting::getFastingPeriod`, and
+`BahireHasab::calculate/getMovableHoliday`, `Fasting::getFastingPeriod/getFastingInfo/getFastingDays`,
+`Hijri::toHijri/fromHijri/formatHijri`, `Observances::getIslamicObservances`, and
 `Formatting::formatStandard/formatWithWeekday/formatWithTime/formatInGeezAmharic/formatShort/toISODateString`.

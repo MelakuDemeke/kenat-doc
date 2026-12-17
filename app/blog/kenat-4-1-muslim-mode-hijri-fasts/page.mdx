@@ -1,0 +1,96 @@
+---
+title: "Kenat 4.1: Muslim Mode with Hijri Dates, More Orthodox Fasts, and More Accurate Holidays"
+description: Ethiopian and Hijri dates side by side, Islamic observances from Ramadan to Arafah, Gahad, Lent's three parts and Tsome Tsige, holiday dates Ethiopia actually observed, and a shared test suite across all five Kenat libraries.
+date: 2026-12-17
+image: "/ogimage.jpg"
+---
+
+import { PostMeta } from '@/components/PostMeta'
+
+# Kenat 4.1: Muslim Mode with Hijri Dates, More Orthodox Fasts, and More Accurate Holidays
+
+<PostMeta date="2026-12-17" />
+
+This release makes Kenat more useful for Muslim users, fills in the Orthodox
+fasting calendar, and fixes several dates that were a day off. The same
+changes shipped in every Kenat library at once:
+
+- **`kenat`** (npm) **4.1.0**
+- **`kenat`** (PyPI) **2.1.0**
+- **`kenat`** (pub.dev) **2.1.0**
+- **`melakudemeke/kenat-php`** (Packagist) **1.1.0**
+- **`kenat-java`**: merged; the Maven Central release follows
+
+---
+
+## Muslim mode: Ethiopian and Hijri side by side
+
+A month calendar created with `mode: 'muslim'` now shows the Hijri date next to
+every Ethiopian date, and lists the Hijri months the Ethiopian month spans.
+Megabit 2018, for example, runs from Ramadan into Shawwal 1447.
+
+Muslim mode also marks:
+
+- **Start and end** of Ramadan, the six days of Shawwal, and the first ten days of Dhul Hijjah.
+- **Major days and nights:** Islamic New Year, Ashura, Isra and Mi'raj, Mid-Sha'ban, Laylat al-Qadr and the Day of Arafah.
+- **Sunnah fasts:** Mondays and Thursdays, the 13th–15th of each Hijri month, Tasu'a and Ashura, Arafah, and the six days of Shawwal. They are never marked during Ramadan, on Eid, or in the days of Tashriq.
+- **Jummah** on Fridays, as before.
+
+Hijri dates use the **Umm al-Qura** calendar, and the same table is now built
+into all five libraries, so they agree to the day. Because the real start of a
+month depends on moon sighting, an app can shift the Hijri calendar by up to
+two days with `hijriAdjustment`.
+
+New functions: `toHijri`, `fromHijri`, `formatHijri` (English, Amharic and
+Arabic) and `getIslamicObservances`. See
+[Hijri Calendar & Muslim Mode](/doc/hijri).
+
+## Islamic holidays on the dates Ethiopia observed
+
+Eid al-Fitr, Eid al-Adha and Moulid now use the dates Ethiopia actually
+observed for 2018–2025. The old calculation was a day early for half of those
+holidays. Dates in other years are calculated and carry a new `estimated`
+tag, and moving to Umm al-Qura made those calculated dates more accurate too:
+2026 now gives Ramadan from 18 February, Eid al-Fitr on 20 March and Eid
+al-Adha on 27 May.
+
+## The Orthodox fasting calendar, filled in
+
+- **Gahad**: the eves of Genna and Timket are now fast days every year.
+- **Great Lent** is the full 55 days, ending on the Saturday before Fasika, and its parts are available on their own: Tsome Hirkal (8 days), Tsome Arba (40) and Himamat (Holy Week, 7).
+- **Filseta** runs Nehase 1–15, with the feast on Nehase 16.
+- **Tsome Nebiyat** ends on the eve of Genna, which is Tahsas 27 in the year after a leap year.
+- **Tsome Tsige** (Meskerem 26 – Hidar 6) is available as an optional fast.
+- The weekly Wednesday/Friday fast is not counted on Genna, Timket or Meskel.
+
+See [Fasting Periods](/doc/fasting) for every fast and its 2018 dates.
+
+## Holidays that match the law
+
+Under Proclamation No. 1334/2024, Ethiopia has 12 public holidays. Martyrs' Day
+and Nations, Nationalities and Peoples' Day are memorial days, not days off, so
+they are now tagged `memorial` instead of `public`. Downfall of the Derg
+(Ginbot 20) is returned only for the years it was a public holiday (1992–2024).
+`distanceToHoliday` no longer crashes for a holiday with no occurrence near
+today.
+
+## Other fixes
+
+- Large Ge'ez numbers convert back correctly: `toArabic('፼፼')` is 100,000,000.
+- `toEC` works for any date from the start of the Ethiopian era, not just 1900–2100.
+- Python gained snake_case names such as `to_ec`, `to_hijri` and `get_bahire_hasab`.
+
+## Checked against independent data
+
+Every library now runs the same reference tests: about 2,000 date conversions,
+200 years of feasts and fasts, and Hijri dates, all generated from
+independent sources (the Julian Day Number formula, the Orthodox Easter rule,
+published holiday dates and an independent Umm al-Qura implementation). Every
+repository also runs its tests on each pull request.
+
+```bash
+npm install kenat@latest
+pip install -U kenat
+dart pub add kenat
+composer require melakudemeke/kenat-php
+```

@@ -97,6 +97,8 @@ All other movable Christian holidays are found by adding a specific number of da
 
 Kenat uses this exact logic, adding the `Tewsak` value for each holiday to the calculated date of Nineveh using the `addDays` function.
 
+The fasts built on these dates (Nineveh, Great Lent and its three parts, the Apostles' Fast) are covered in [Fasting Periods](/doc/fasting).
+
 
 ## Practical Usage in Kenat
 
@@ -108,17 +110,18 @@ Use `getBahireHasab(year, options)` to perform all Bahire Hasab calculations and
 
 - `ameteAlem`: Years since creation (number)
 - `meteneRabiet`: Quotient of ameteAlem / 4 (number)
-- `evangelist`: Name of the year (string)
-- `evangelistRemainder`: Remainder for evangelist cycle (number)
+- `evangelist`: `{ name, remainder }`, the evangelist of the year and the remainder of the 4-year cycle
+- `newYear`: `{ dayName, tinteQemer }`, the weekday of the Ethiopian New Year
 - `medeb`: Position in 19-year cycle (number)
 - `wenber`: Adjusted medeb (number)
+- `abektie`: Epact (number)
 - `metqi`: Key lunar value (number)
-- `bealeMetqiDate`: Date of proclamation (object)
-- `bealeMetqiWeekday`: Weekday name (string)
+- `bealeMetqi`: `{ date, weekday }`, the date of Beale Metqi
 - `mebajaHamer`: Sum for Nineveh calculation (number)
-- `ninevehDate`: Base date for movable holidays (object)
-- `newYearWeekday`: Weekday of Ethiopian New Year (string)
+- `nineveh`: Base date for movable holidays (object)
 - `movableFeasts`: Object with all movable holidays and their calculated dates
+
+The same key names are used in every language.
 
 Example options:
 ```js
@@ -128,11 +131,13 @@ const bahireHasab = getBahireHasab(2017, { lang: 'english' });
 ### Get a Specific Movable Holiday Date
 Use `getMovableHoliday(holidayKey, year)` to directly return the Ethiopian date for any movable holiday by key. Example:
 
-```js
-import { getMovableHoliday } from 'kenat';
-const easter = getMovableHoliday('TINSAYE', 2017);
-console.log(easter); // { year: 2017, month: 8, day: 1 }
+```python
+from kenat import get_movable_holiday
+get_movable_holiday('TINSAYE', 2017)  # → {'year': 2017, 'month': 8, 'day': 12}
 ```
+
+`getMovableHoliday` is available in Python, Dart and PHP. In JavaScript, read
+the date from `getBahireHasab(2017).movableFeasts.fasika.ethiopian`.
 
 #### Supported Movable Holiday Keys
 
@@ -176,18 +181,18 @@ const bahireHasab = getBahireHasab(2017);
 
 console.log('--- Bahire Hasab for 2017 E.C. ---');
 console.log(`Amete Alem: ${bahireHasab.ameteAlem}`); // 7517
-console.log(`Evangelist: ${bahireHasab.evangelist}`); // Matthew
+console.log(`Evangelist: ${bahireHasab.evangelist.name}`); // ማቴዎስ (Matthew)
 console.log(`Wenber: ${bahireHasab.wenber}`); // 11
 console.log(`Metqi: ${bahireHasab.metqi}`); // 29
 
 // The base date for all movable holidays
-console.log('Fast of Nineveh:', bahireHasab.ninevehDate);
-// { year: 2017, month: 5, day: 22 }
+console.log('Fast of Nineveh:', bahireHasab.nineveh);
+// { year: 2017, month: 6, day: 3 }
 
 // Get the date for Easter (Fasika)
 const fasika = bahireHasab.movableFeasts.fasika;
 console.log(`${fasika.name}:`, fasika.ethiopian);
-// Fasika: { year: 2017, month: 8, day: 1 }
+// ፋሲካ: { year: 2017, month: 8, day: 12 }
 ```
 
 </CodeTabs.Tab>
@@ -232,19 +237,19 @@ from kenat import get_bahire_hasab
 bahire_hasab = get_bahire_hasab(2017)
 
 print('--- Bahire Hasab for 2017 E.C. ---')
-print(f"Amete Alem: {bahire_hasab['amete_alem']}") # 7517
-print(f"Evangelist: {bahire_hasab['evangelist']}") # Matthew
+print(f"Amete Alem: {bahire_hasab['ameteAlem']}") # 7517
+print(f"Evangelist: {bahire_hasab['evangelist']['name']}") # ማቴዎስ (Matthew)
 print(f"Wenber: {bahire_hasab['wenber']}") # 11
 print(f"Metqi: {bahire_hasab['metqi']}") # 29
 
 # The base date for all movable holidays
-print('Fast of Nineveh:', bahire_hasab['nineveh_date'])
-# {'year': 2017, 'month': 5, 'day': 22}
+print('Fast of Nineveh:', bahire_hasab['nineveh'])
+# {'year': 2017, 'month': 6, 'day': 3}
 
 # Get the date for Easter (Fasika)
-fasika = bahire_hasab['movable_feasts']['fasika']
+fasika = bahire_hasab['movableFeasts']['fasika']
 print(f"{fasika['name']}:", fasika['ethiopian'])
-# Fasika: {'year': 2017, 'month': 8, 'day': 1}
+# ፋሲካ: {'year': 2017, 'month': 8, 'day': 12}
 ```
 
 </CodeTabs.Tab>

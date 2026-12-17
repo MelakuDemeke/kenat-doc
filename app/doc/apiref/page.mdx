@@ -458,7 +458,7 @@ print(gena?['name']); // ገና
 
 // Get all holidays in a year
 final allHolidays2016 = getHolidaysForYear(2016);
-print(allHolidays2016.length); // 23
+print(allHolidays2016.length); // 24
 
 // Or print an ASCII grid straight to the console
 Kenat('2016/1/1').printThisMonth(true);
@@ -475,12 +475,12 @@ Kenat('2016/1/1').printThisMonth(true);
         # ['እሑድ', 'ሰኞ', 'ማክሰኞ', 'ረቡዕ', 'ሐሙስ', 'ዓርብ', 'ቅዳሜ']
         
         # Get info for a specific holiday
-        christmas = get_holiday('christmas', 2016)
-        print(christmas['name']) # የገና በዓል
+        gena = get_holiday('gena', 2016)
+        print(gena['name']) # ገና
 
         # Get all holidays in a year
         all_2016_holidays = get_holidays_for_year(2016)
-        print(len(all_2016_holidays))
+        print(len(all_2016_holidays)) # 24
         ```
     </CodeTabs.Tab>
     <CodeTabs.Tab>
@@ -501,7 +501,7 @@ echo $gena?->name; // ገና
 
 // Get all holidays in a year
 $allHolidays2016 = Holidays::getHolidaysForYear(2016);
-echo count($allHolidays2016); // 23
+echo count($allHolidays2016); // 24
 
 // Or print an ASCII grid straight to the console
 (new Kenat('2016/1/1'))->printThisMonth(true);
@@ -547,10 +547,17 @@ You can generate a month grid with holidays and weekday headers:
 
 ```js
 import { MonthGrid } from 'kenat';
-const grid = new MonthGrid({ year: 2016, month: 1 });
-console.log(grid.headers); // ['እሑድ', ...]
-console.log(grid.days); // Array of day objects
+const grid = MonthGrid.create({ year: 2016, month: 1 });
+console.log(grid.headers); // ['ሰኞ', ...] (weeks start on Monday by default)
+console.log(grid.days); // Array of day objects (null entries pad the first week)
 ```
+
+Config options: `year`, `month`, `weekStart` (0-6), `useGeez`, `weekdayLang`,
+`holidayFilter`, `mode` (`'christian'`, `'muslim'` or `'public'`),
+`showAllSaints`, `showHijri` and `hijriAdjustment` (-2..2). With `mode: 'muslim'`
+(or `showHijri: true`) each day has a `hijri` date and the grid has
+`hijriMonths`; Muslim mode also adds Islamic observances and Jummah. See
+[Hijri Calendar & Muslim Mode](/doc/hijri).
 
 **Dart equivalent:** `MonthGrid.create()` (or the `createMonthGrid()`
 shorthand) returns a `Map<String, dynamic>` rather than a class instance, and
@@ -582,7 +589,12 @@ All holiday functions support filtering by tags:
 ```js
 import { getHolidaysForYear, HolidayTags } from 'kenat';
 const publicHolidays = getHolidaysForYear(2016, { filter: [HolidayTags.PUBLIC] });
+const memorialDays = getHolidaysForYear(2016, { filter: HolidayTags.MEMORIAL }); // Martyrs' Day, Nations Day
 ```
+
+`PUBLIC` returns the days off set by Proclamation No. 1334/2024. Islamic
+holidays whose date is calculated rather than confirmed carry `ESTIMATED`.
+See [Holiday System](/doc/HolidaySystem) for every tag.
 
 **Dart equivalent:**
 
@@ -642,6 +654,10 @@ Kenat exports error classes for robust error handling:
 - `InvalidTimeError`
 - `InvalidGridConfigError`
 - `UnknownHolidayError`
+
+`Kenat.distanceToHoliday(key)` throws `UnknownHolidayError` for an unknown
+key, and the base `KenatError` when the holiday has no occurrence within 200
+years (for example the next `dergDownfall`, which was last a holiday in 2016 E.C.).
 
 **Dart equivalent:** the same six error classes exist (plus a couple of
 Dart-specific ones, like `InvalidDateFormatError` and `UnrecognizedInputError`),

@@ -60,9 +60,10 @@ These are holidays that occur on the same date in the Ethiopian calendar every y
 * **Examples**:
     * *Enkutatash* (New Year): Meskerem 1 
     * *Meskel* (Finding of the True Cross): Meskerem 17 
-    * *Gena* (Ethiopian Christmas): Tahsas 29 
+    * *Gena* (Ethiopian Christmas): Tahsas 29, or Tahsas 28 in the year after a leap year (Genna is always on 7 January)
     * *Adwa Victory Day*: Yekatit 23 
 * **Implementation**: These dates are stored in a `fixedHolidays` map within the library for direct lookup. 
+* **Holidays that changed over time**: *Downfall of the Derg* (`dergDownfall`, Ginbot 20 / 28 May) was a public holiday from 1992 until Proclamation No. 1334/2024. Kenat returns it only for Ethiopian years 1984–2016; for other years `getHoliday('dergDownfall', year)` returns `null`. 
 
 ### 2. Movable Christian Holidays
 
@@ -84,7 +85,10 @@ Kenat will return all occurrences of an Islamic holiday in a year, so you may se
     * *Eid al-Fitr* (End of Ramadan)
     * *Eid al-Adha* (Feast of the Sacrifice)
     * *Moulid* (The Prophet's Birthday)
-* **Implementation**: The library calculates all possible Gregorian occurrences of a Hijri date within the span of an Ethiopian year and converts them to their Ethiopian calendar equivalents.
+* **Implementation**: The library finds every day in the Ethiopian year whose Hijri date (Umm al-Qura calendar) matches the holiday, then converts it to the Ethiopian calendar.
+* **Observed dates**: The real date depends on moon sighting, so for 2018–2025 Kenat uses the dates Ethiopia actually observed. Holidays in other years are calculated and carry the `estimated` tag, because they can be a day off.
+
+For the Hijri date of any day, Islamic observances such as Ramadan and Laylat al-Qadr, and a Muslim-mode calendar, see [Hijri Calendar & Muslim Mode](/doc/hijri). Fasts are covered in [Fasting Periods](/doc/fasting).
 
 ---
 
@@ -92,24 +96,21 @@ Kenat will return all occurrences of an Islamic holiday in a year, so you may se
 
 To make it easy to find specific types of holidays, every holiday in `kenat` is categorized with one or more tags. These are available in the exported `HolidayTags` object.
 
-You can use the following tags for filtering:
-
-- `PUBLIC`: Public national holiday
-- `RELIGIOUS`: Religious significance
-- `CHRISTIAN`: Christian holiday
-- `MUSLIM`: Muslim holiday
-- `STATE`: Civic event
-- `CULTURAL`: Cultural significance
-- `OTHER`: Other observances
-
 The available tags are:
-* `PUBLIC`: A public national holiday. 
+
+* `PUBLIC`: A public holiday, a day off. These are the 12 days set by Proclamation No. 1334/2024: Enkutatash, Meskel, Genna, Timket, Adwa Victory Day, Labour Day, Patriots' Victory Day, Good Friday (Siklet), Fasika, Eid al-Fitr, Eid al-Adha and Moulid.
+* `MEMORIAL`: Commemorated nationally but not a day off: Martyrs' Day (Yekatit 12) and Nations, Nationalities and Peoples' Day (Hidar 29).
 * `RELIGIOUS`: A holiday of religious significance. 
 * `CHRISTIAN`: A Christian holiday. 
 * `MUSLIM`: A Muslim holiday. 
 * `STATE`: A state holiday commemorating a civic event. 
 * `CULTURAL`: A holiday of cultural significance. 
+* `ESTIMATED`: An Islamic holiday whose date is calculated, not yet confirmed (it may be a day off).
 * `OTHER`: Any other type of observance. 
+
+Islamic observances and fasts use three more tags: `OBSERVANCE`, `SUNNAH_FAST` and `OPTIONAL`.
+
+Because an Islamic holiday can fall twice in one Ethiopian year, a year can have more than 12 public holidays. 2017 E.C. has 13: Moulid falls on both 15 September 2024 and 5 September 2025.
 
 ### Example: Using the `filter` Option
 
@@ -141,7 +142,7 @@ const publicHolidaysEn = getHolidaysForYear(year, {
     });
 
     console.log(`Found ${publicHolidays.length} public holidays in ${year} E.C.`);
-    // Expected: Lists all holidays tagged as 'public'.
+    // Found 13 public holidays in 2017 E.C.
 
 
     // Example 2: Get holidays that are 'MUSLIM' OR 'STATE'.
@@ -151,6 +152,7 @@ const publicHolidaysEn = getHolidaysForYear(year, {
     });
 
     console.log(`Found ${muslimOrStateHolidays.length} holidays that are either Muslim or State holidays.`);
+    // Found 9 holidays that are either Muslim or State holidays.
 
      // Example 3: Get holidays for a specific month
     import { getHolidaysInMonth } from 'kenat';
@@ -176,7 +178,7 @@ const publicHolidaysEn = getHolidaysForYear(year, {
       });
 
       print('Found ${publicHolidays.length} public holidays in $year E.C.');
-      // Found 15 public holidays in 2017 E.C.
+      // Found 13 public holidays in 2017 E.C.
 
       // Example 2: Get holidays that are 'muslim' OR 'state'.
       // Pass a List of tags to the filter option.
@@ -207,7 +209,7 @@ const publicHolidaysEn = getHolidaysForYear(year, {
     public_holidays = get_holidays_for_year(year, filter_by=HolidayTags.PUBLIC)
 
     print(f"Found {len(public_holidays)} public holidays in {year} E.C.")
-    # Expected: Lists all holidays tagged as 'public'.
+    # Found 13 public holidays in 2017 E.C.
 
 
     # Example 2: Get holidays that are 'MUSLIM' OR 'STATE'.
@@ -215,6 +217,7 @@ const publicHolidaysEn = getHolidaysForYear(year, {
     muslim_or_state_holidays = get_holidays_for_year(year, filter_by=[HolidayTags.MUSLIM, HolidayTags.STATE])
 
     print(f"Found {len(muslim_or_state_holidays)} holidays that are either Muslim or State holidays.")
+    # Found 9 holidays that are either Muslim or State holidays.
     ```
   </CodeTabs.Tab>
   <CodeTabs.Tab>
@@ -230,7 +233,7 @@ const publicHolidaysEn = getHolidaysForYear(year, {
     ]);
 
     echo "Found " . count($publicHolidays) . " public holidays in {$year} E.C.";
-    // Found 15 public holidays in 2017 E.C.
+    // Found 13 public holidays in 2017 E.C.
 
     // Example 2: Get holidays that are 'MUSLIM' OR 'STATE'.
     // Pass an array of tags to the filter option.
