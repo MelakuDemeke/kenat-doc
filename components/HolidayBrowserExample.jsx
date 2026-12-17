@@ -13,6 +13,8 @@ const tagColors = {
   [HolidayTags.MUSLIM]: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300',
   [HolidayTags.STATE]: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300',
   [HolidayTags.CULTURAL]: 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-300',
+  [HolidayTags.MEMORIAL]: 'bg-rose-100 text-rose-800 dark:bg-rose-900 dark:text-rose-300',
+  [HolidayTags.ESTIMATED]: 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300',
   [HolidayTags.OTHER]: 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'
 };
 
@@ -87,7 +89,9 @@ export default function HolidayBrowserExample() {
       <div className="p-4 rounded-lg bg-white/10 dark:bg-zinc-900/20 mb-8">
         <h3 className="font-semibold mb-3 text-base flex items-center gap-2"><FiTag /> Filter by Tag</h3>
         <div className="flex flex-wrap gap-3">
-          {Object.values(HolidayTags).map(tag => (
+          {Object.values(HolidayTags)
+            .filter(tag => ![HolidayTags.OBSERVANCE, HolidayTags.SUNNAH_FAST, HolidayTags.OPTIONAL].includes(tag))
+            .map(tag => (
             <label key={tag} className="flex items-center gap-2 cursor-pointer text-sm">
               <input 
                 type="checkbox"

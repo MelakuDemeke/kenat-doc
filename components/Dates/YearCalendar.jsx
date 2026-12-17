@@ -127,7 +127,11 @@ export function YearCalendar({ year, today, path }) {
                   {monthHolidays.map((h) => (
                     <li key={`${h.key}-${h.ethiopian.day}`} className="flex gap-2">
                       <span className="tabular k-subtle w-6 shrink-0 text-right">{h.ethiopian.day}</span>
-                      <Link href={`/holidays/${h.slug}`} className="k-muted hover:text-[var(--fg)] transition-colors">{h.short}</Link>
+                      {h.slug ? (
+                        <Link href={`/holidays/${h.slug}`} className="k-muted hover:text-[var(--fg)] transition-colors">{h.short}</Link>
+                      ) : (
+                        <span className="k-muted">{h.short}</span>
+                      )}
                     </li>
                   ))}
                 </ul>

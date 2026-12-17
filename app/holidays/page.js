@@ -57,7 +57,7 @@ export default function HolidaysPage() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: `Ethiopian holidays ${e.year} E.C.`,
-    itemListElement: thisYear.map((h, i) => ({
+    itemListElement: thisYear.filter((h) => h.slug).map((h, i) => ({
       "@type": "ListItem",
       position: i + 1,
       url: `${SITE_URL}/holidays/${h.slug}`,

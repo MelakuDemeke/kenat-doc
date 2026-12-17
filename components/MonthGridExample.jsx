@@ -7,6 +7,15 @@ import { clsx } from "clsx";
 import Confetti from "react-confetti";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
+// Islamic observances and Sunnah fast days (Muslim mode) are shown as small
+// labels; only holidays and Jummah get the highlighted cell.
+const MINOR_TAGS = [HolidayTags.OBSERVANCE, HolidayTags.SUNNAH_FAST];
+const isMinorEntry = (h) => h.tags?.some((t) => MINOR_TAGS.includes(t));
+// Tags offered in the holiday filter (observance and fasting tags are not holiday tags).
+const FILTER_TAGS = Object.values(HolidayTags).filter(
+  (t) => ![HolidayTags.OBSERVANCE, HolidayTags.SUNNAH_FAST, HolidayTags.OPTIONAL].includes(t)
+);
+
 function HolidayModal({ holidays, onClose }) {
   if (!holidays || holidays.length === 0) return null;
   return (
@@ -193,7 +202,7 @@ export default function MonthGridExample() {
           checked={!holidayFilter || holidayFilter.length === 0}
           onChange={() => handleFilterChange("all")}
         />
-        {Object.values(HolidayTags).map((tag) => (
+        {FILTER_TAGS.map((tag) => (
           <FilterCheckbox
             key={tag}
             label={tag}
@@ -203,6 +212,13 @@ export default function MonthGridExample() {
           />
         ))}
       </div>
+
+      {gridData.hijriMonths?.length > 0 && (
+        <p className="text-center text-sm text-zinc-700 dark:text-white/80 mb-3">
+          Hijri:{" "}
+          {gridData.hijriMonths.map((m) => `${m.monthName} ${m.year}`).join(" – ")} AH
+        </p>
+      )}
 
       {/* Calendar Grid & Headers */}
       <div className="grid grid-cols-7 text-center text-sm font-medium text-zinc-700 dark:text-white/80 mb-2">
@@ -216,18 +232,23 @@ export default function MonthGridExample() {
         {gridData.days.map((day, i) => {
           if (!day) return <div key={i} className="p-2" />;
           const isToday = day.isToday;
-          const isHoliday = day.holidays.length > 0;
+          const minorEntries = day.holidays.filter(isMinorEntry);
+          const isHoliday = day.holidays.length > minorEntries.length;
+          const hasEntries = day.holidays.length > 0;
           return (
             <div
               key={i}
-              onClick={() => isHoliday && setSelectedHolidays(day.holidays)}
+              onClick={() => hasEntries && setSelectedHolidays(day.holidays)}
               className={clsx(
                 "relative rounded-lg p-2 border transition overflow-hidden",
                 isToday
                   ? "!bg-sky-500 !text-white ring-2 ring-sky-300 dark:ring-sky-400 z-10"
                   : isHoliday
                   ? "bg-indigo-200 text-indigo-900 border-indigo-300 dark:!bg-indigo-900 dark:text-white dark:border-indigo-500 shadow-md cursor-pointer"
-                  : "bg-white/10 dark:bg-zinc-800/30 hover:bg-white/20 dark:hover:bg-zinc-700/50"
+                  : clsx(
+                      "bg-white/10 dark:bg-zinc-800/30 hover:bg-white/20 dark:hover:bg-zinc-700/50",
+                      hasEntries && "cursor-pointer"
+                    )
               )}
             >
               {isHoliday && (
@@ -258,9 +279,19 @@ export default function MonthGridExample() {
               >
                 {day.gregorian.month}/{day.gregorian.day}
               </div>
+              {day.hijri && (
+                <div className="text-[10px] relative z-10 text-emerald-700 dark:text-emerald-300" title={`${day.hijri.day} ${day.hijri.monthName} ${day.hijri.year} AH`}>
+                  {day.hijri.day} {day.hijri.monthName}
+                </div>
+              )}
               {isHoliday && (
                 <div className="text-[10px] mt-1 text-indigo-900 dark:text-indigo-200 italic relative z-10">
-                  {day.holidays.map((h) => h.name).join(", ")}
+                  {day.holidays.filter((h) => !isMinorEntry(h)).map((h) => h.name).join(", ")}
+                </div>
+              )}
+              {minorEntries.length > 0 && (
+                <div className="text-[10px] mt-1 text-zinc-600 dark:text-white/60 relative z-10">
+                  {minorEntries.map((h) => h.name).join(", ")}
                 </div>
               )}
             </div>
