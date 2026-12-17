@@ -1,0 +1,291 @@
+---
+title: "Hijri Calendar and Muslim Mode: Ethiopian and Islamic Dates Side by Side"
+description: "Convert between Ethiopian and Hijri (Umm al-Qura) dates with Kenat, list Islamic observances like Ramadan, Laylat al-Qadr and Arafah, and show a Muslim-mode month calendar."
+alternates:
+  canonical: "/doc/hijri"
+openGraph:
+  title: "Hijri Calendar and Muslim Mode: Ethiopian and Islamic Dates Side by Side"
+  description: "Convert between Ethiopian and Hijri (Umm al-Qura) dates with Kenat, list Islamic observances like Ramadan, Laylat al-Qadr and Arafah, and show a Muslim-mode month calendar."
+  url: "https://kenat.et/doc/hijri"
+  siteName: Kenat
+  type: article
+  images:
+    - url: /ogimage.jpg
+      width: 1200
+      height: 630
+twitter:
+  card: summary_large_image
+  title: "Hijri Calendar and Muslim Mode: Ethiopian and Islamic Dates Side by Side"
+  description: "Convert between Ethiopian and Hijri (Umm al-Qura) dates with Kenat, list Islamic observances like Ramadan, Laylat al-Qadr and Arafah, and show a Muslim-mode month calendar."
+  images:
+    - /ogimage.jpg
+---
+
+import { Tabs as CodeTabs } from 'nextra/components'
+import { SiJavascript, SiDart, SiPython, SiPhp } from 'react-icons/si'
+
+# Hijri Calendar & Muslim Mode
+
+Kenat can show the Hijri (Islamic) date next to every Ethiopian date, list the
+Islamic observances of the year, and draw a month calendar for Muslim users
+with both calendars side by side.
+
+## Which Hijri calendar?
+
+Kenat uses the **Umm al-Qura** calendar. Its month table is built into every
+Kenat library (JavaScript, Python, Dart, PHP and Java), so all of them give the
+same Hijri date for the same day. The table covers 1 Muharram 1343 AH
+(1 August 1924) to the end of 1500 AH (October 2077); outside that range the
+arithmetic (tabular) Islamic calendar is used.
+
+The real start of a Hijri month depends on moon sighting and can differ from
+Umm al-Qura by a day or two. Every Hijri function takes an **adjustment** from
+-2 to 2 days. With an adjustment of `-1`, each day shows the previous day's
+Umm al-Qura date, which means months start one day later.
+
+Islamic holidays (Eid al-Fitr, Eid al-Adha, Moulid) use the dates Ethiopia
+actually observed for 2018–2025. In other years they are calculated with Umm
+al-Qura and carry the `estimated` tag.
+
+## Convert and format Hijri dates
+
+<CodeTabs
+  items={[
+    <div key="js" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><SiJavascript size={16} /> JavaScript</div>,
+    <div key="dart" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><SiDart size={16} /> Dart</div>,
+    <div key="python" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><SiPython size={16} /> Python</div>,
+    <div key="php" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><SiPhp size={16} /> PHP</div>
+  ]}
+>
+  <CodeTabs.Tab>
+    ```javascript
+    import { toHijri, fromHijri, formatHijri } from 'kenat';
+
+    // Tahsas 8, 2019 E.C. (17 December 2026)
+    toHijri(2019, 4, 8);      // → { year: 1448, month: 7, day: 8 }
+    toHijri(2019, 4, 8, -1);  // → { year: 1448, month: 7, day: 7 } (one-day adjustment)
+
+    // 1 Ramadan 1447 → Yekatit 11, 2018
+    fromHijri(1447, 9, 1);    // → { year: 2018, month: 6, day: 11 }
+
+    formatHijri(toHijri(2019, 4, 8), 'english'); // → '8 Rajab 1448 AH'
+    formatHijri(toHijri(2019, 4, 8), 'amharic'); // → 'ረጀብ 8 1448'
+    formatHijri(toHijri(2019, 4, 8), 'arabic');  // → '8 رجب 1448 هـ'
+    ```
+  </CodeTabs.Tab>
+  <CodeTabs.Tab>
+    ```dart
+    import 'package:kenat/kenat.dart';
+
+    void main() {
+      print(toHijri(2019, 4, 8));      // {year: 1448, month: 7, day: 8}
+      print(toHijri(2019, 4, 8, -1));  // {year: 1448, month: 7, day: 7}
+      print(fromHijri(1447, 9, 1));    // {year: 2018, month: 6, day: 11}
+      print(formatHijri(toHijri(2019, 4, 8), 'english')); // 8 Rajab 1448 AH
+      print(formatHijri(toHijri(2019, 4, 8), 'amharic')); // ረጀብ 8 1448
+    }
+    ```
+  </CodeTabs.Tab>
+  <CodeTabs.Tab>
+    ```python
+    from kenat import toHijri, fromHijri, format_hijri
+
+    toHijri(2019, 4, 8)                 # → {'year': 1448, 'month': 7, 'day': 8}
+    toHijri(2019, 4, 8, adjustment=-1)  # → {'year': 1448, 'month': 7, 'day': 7}
+    fromHijri(1447, 9, 1)               # → {'year': 2018, 'month': 6, 'day': 11}
+    format_hijri(toHijri(2019, 4, 8), 'english')  # → '8 Rajab 1448 AH'
+    format_hijri(toHijri(2019, 4, 8), 'amharic')  # → 'ረጀብ 8 1448'
+
+    # snake_case names work too: to_hijri, from_hijri
+    ```
+  </CodeTabs.Tab>
+  <CodeTabs.Tab>
+    ```php
+    use Kenat\Hijri;
+
+    Hijri::toHijri(2019, 4, 8);       // ['year' => 1448, 'month' => 7, 'day' => 8]
+    Hijri::toHijri(2019, 4, 8, -1);   // ['year' => 1448, 'month' => 7, 'day' => 7]
+    Hijri::fromHijri(1447, 9, 1);     // EthiopianDate 2018/6/11
+    Hijri::formatHijri(Hijri::toHijri(2019, 4, 8), 'english'); // '8 Rajab 1448 AH'
+    Hijri::formatHijri(Hijri::toHijri(2019, 4, 8), 'amharic'); // 'ረጀብ 8 1448'
+    ```
+  </CodeTabs.Tab>
+</CodeTabs>
+
+Other helpers: `gregorianToHijri` / `hijriToGregorian` (Dart: `gregorianToHijriDate` /
+`hijriToGregorianDate`), `hijriMonthLength(year, month)`, `hijriMonthName(month, lang)`
+and `HIJRI_MONTH_NAMES` (English, Amharic and Arabic). An adjustment outside -2..2
+throws an invalid-input error; an invalid Hijri date (month 13, day 31) throws a Kenat error.
+
+## Islamic observances
+
+`getIslamicObservances(year, month?, options)` lists the observances of an
+Ethiopian year, or of one month. Each one has a `key`, a `kind` (`day`,
+`night`, `fast`, `start` or `end`), a localized `name` and `description`,
+`tags`, and its `ethiopian`, `gregorian` and `hijri` dates.
+
+| Key | Hijri date | Kind | Tags |
+| --- | --- | --- | --- |
+| `islamicNewYear` | 1 Muharram | day | observance |
+| `tasua` | 9 Muharram | fast | sunnah-fast |
+| `ashura` | 10 Muharram | day | observance, sunnah-fast |
+| `israMiraj` | 27 Rajab | night | observance |
+| `midShaban` | 15 Sha'ban | night | observance |
+| `ramadanStart` | 1 Ramadan | start | observance |
+| `laylatAlQadr` | 27 Ramadan | night | observance |
+| `ramadanEnd` | day before Eid al-Fitr | end | observance |
+| `shawwalSixStart` / `shawwalSixEnd` | 2–7 Shawwal | start / end | sunnah-fast |
+| `dhulHijjahStart` / `dhulHijjahEnd` | 1–10 Dhul Hijjah | start / end | observance |
+| `arafah` | 9 Dhul Hijjah | day | observance, sunnah-fast |
+| `ayyamAlBid` | 13, 14, 15 of each month | fast | sunnah-fast |
+| `mondayThursdayFast` | every Monday and Thursday | fast | sunnah-fast |
+
+Nights are observed from the evening before the listed day. The end of
+Ramadan, the six days of Shawwal, the Day of Arafah and the first ten days of
+Dhul Hijjah are counted from Kenat's Eid dates, so they follow Ethiopia's
+observed Eid when it is known. Sunnah fast days are not marked during
+Ramadan, on Eid, or on the three days after Eid al-Adha (Tashriq).
+
+<CodeTabs
+  items={[
+    <div key="js" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><SiJavascript size={16} /> JavaScript</div>,
+    <div key="dart" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><SiDart size={16} /> Dart</div>,
+    <div key="python" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><SiPython size={16} /> Python</div>,
+    <div key="php" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><SiPhp size={16} /> PHP</div>
+  ]}
+>
+  <CodeTabs.Tab>
+    ```javascript
+    import { getIslamicObservances } from 'kenat';
+
+    // Megabit 2018 (March–April 2026), without the weekly Sunnah fasts
+    getIslamicObservances(2018, 7, { lang: 'english' })
+      .filter(o => o.kind !== 'fast')
+      .map(o => `${o.ethiopian.day} ${o.key}`);
+    // → ['7 laylatAlQadr', '10 ramadanEnd', '12 shawwalSixStart', '17 shawwalSixEnd']
+
+    // Whole year, with a one-day later Hijri calendar
+    getIslamicObservances(2018, null, { lang: 'amharic', hijriAdjustment: -1 });
+    ```
+  </CodeTabs.Tab>
+  <CodeTabs.Tab>
+    ```dart
+    import 'package:kenat/kenat.dart';
+
+    void main() {
+      final obs = getIslamicObservances(2018, 7, {'lang': 'english'});
+      print(obs
+          .where((o) => o['kind'] != 'fast')
+          .map((o) => '${o['ethiopian']['day']} ${o['key']}')
+          .toList());
+      // [7 laylatAlQadr, 10 ramadanEnd, 12 shawwalSixStart, 17 shawwalSixEnd]
+    }
+    ```
+  </CodeTabs.Tab>
+  <CodeTabs.Tab>
+    ```python
+    from kenat import get_islamic_observances
+
+    [f"{o['ethiopian']['day']} {o['key']}"
+     for o in get_islamic_observances(2018, 7, lang='english') if o['kind'] != 'fast']
+    # → ['7 laylatAlQadr', '10 ramadanEnd', '12 shawwalSixStart', '17 shawwalSixEnd']
+
+    get_islamic_observances(2018, lang='amharic', hijri_adjustment=-1)  # whole year
+    ```
+  </CodeTabs.Tab>
+  <CodeTabs.Tab>
+    ```php
+    use Kenat\Observances;
+
+    $observances = Observances::getIslamicObservances(2018, 7, ['lang' => 'english']);
+    foreach ($observances as $o) {
+        if ($o->kind !== 'fast') {
+            echo "{$o->ethiopian->day} {$o->key}\n";
+        }
+    }
+    // 7 laylatAlQadr, 10 ramadanEnd, 12 shawwalSixStart, 17 shawwalSixEnd
+    ```
+  </CodeTabs.Tab>
+</CodeTabs>
+
+## Muslim mode in the month grid
+
+Create a `MonthGrid` with `mode: 'muslim'` and every day gets its Hijri date.
+The grid also lists the Hijri months that the Ethiopian month spans, and each
+day's `holidays` include the Islamic holidays, that day's observances and
+Jummah on Fridays.
+
+Options:
+
+- `showHijri`: show Hijri dates (on by default in Muslim mode; set it to `true` to show them in any other mode).
+- `hijriAdjustment`: -2 to 2 days. Moves the Hijri dates and any Islamic holiday tagged `estimated`.
+
+<CodeTabs
+  items={[
+    <div key="js" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><SiJavascript size={16} /> JavaScript</div>,
+    <div key="dart" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><SiDart size={16} /> Dart</div>,
+    <div key="python" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><SiPython size={16} /> Python</div>,
+    <div key="php" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><SiPhp size={16} /> PHP</div>
+  ]}
+>
+  <CodeTabs.Tab>
+    ```javascript
+    import { MonthGrid } from 'kenat';
+
+    const grid = MonthGrid.create({ year: 2018, month: 7, mode: 'muslim', weekdayLang: 'english' });
+
+    grid.hijriMonths;
+    // → [{ year: 1447, month: 9, monthName: 'Ramadan' }, { year: 1447, month: 10, monthName: 'Shawwal' }]
+
+    const eidDay = grid.days.find(d => d && d.ethiopian.day === 11);
+    eidDay.hijri;                        // → { year: 1447, month: 10, day: 1, monthName: 'Shawwal' }
+    eidDay.holidays.map(h => h.key);     // → ['eidFitr', 'jummah']
+    ```
+  </CodeTabs.Tab>
+  <CodeTabs.Tab>
+    ```dart
+    import 'package:kenat/kenat.dart';
+
+    void main() {
+      final grid = MonthGrid.create({'year': 2018, 'month': 7, 'mode': 'muslim', 'weekdayLang': 'english'});
+      print(grid['hijriMonths']);
+      // [{year: 1447, month: 9, monthName: Ramadan}, {year: 1447, month: 10, monthName: Shawwal}]
+
+      final eidDay = (grid['days'] as List).firstWhere((d) => d != null && d['ethiopian']['day'] == 11);
+      print(eidDay['hijri']); // {year: 1447, month: 10, day: 1, monthName: Shawwal}
+    }
+    ```
+  </CodeTabs.Tab>
+  <CodeTabs.Tab>
+    ```python
+    from kenat import MonthGrid
+
+    grid = MonthGrid.create(2018, 7, mode='muslim', weekday_lang='english', hijri_adjustment=0)
+
+    grid['hijri_months']
+    # → [{'year': 1447, 'month': 9, 'month_name': 'Ramadan'}, {'year': 1447, 'month': 10, 'month_name': 'Shawwal'}]
+
+    eid_day = next(d for d in grid['flat_days'] if d and d['ethiopian']['day'] == 11)
+    eid_day['hijri']                        # → {'year': 1447, 'month': 10, 'day': 1, 'month_name': 'Shawwal'}
+    [h['key'] for h in eid_day['holidays']] # → ['eidFitr', 'jummah']
+    ```
+  </CodeTabs.Tab>
+  <CodeTabs.Tab>
+    ```php
+    use Kenat\MonthGrid;
+
+    $grid = MonthGrid::create(['year' => 2018, 'month' => 7, 'mode' => 'muslim', 'weekdayLang' => 'english']);
+    print_r($grid['hijriMonths']);
+    // [['year' => 1447, 'month' => 9, 'monthName' => 'Ramadan'], ['year' => 1447, 'month' => 10, 'monthName' => 'Shawwal']]
+
+    foreach ($grid['days'] as $day) {
+        if ($day && $day['ethiopian']['day'] === 11) {
+            print_r($day['hijri']); // ['year' => 1447, 'month' => 10, 'day' => 1, 'monthName' => 'Shawwal']
+        }
+    }
+    ```
+  </CodeTabs.Tab>
+</CodeTabs>
+
+In Java the same features live in the `Hijri` and `Observances` classes, and
+`MonthGrid` takes `showHijri` and `hijriAdjustment` in its config.
